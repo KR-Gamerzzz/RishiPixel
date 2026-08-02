@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie | Rishiflix</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            RISHI<span>FLIX</span>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="movies.html">Movies</a>
+            <a href="series.html">Series</a>
+            <a href="genres.html">Genres</a>
+        </nav>
+
+        <div class="nav-right">
+
+            <button class="search-btn">🔍</button>
+
+            <button class="login-btn">
+                Login
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MOVIE HERO ================= -->
+
+    <main class="movie-details">
+
+        <section class="movie-hero">
+
+            <!-- Backdrop -->
+
+            <div class="movie-backdrop">
+
+                <div class="backdrop-placeholder">
+                    MOVIE BACKDROP
+                </div>
+
+            </div>
+
+
+            <!-- Dark overlay -->
+
+            <div class="movie-overlay"></div>
+
+
+            <!-- Movie information -->
+
+            <div class="movie-info">
+
+                <div class="movie-poster">
+
+                    <div class="poster-placeholder">
+                        POSTER
+                    </div>
+
+                </div>
+
+
+                <div class="movie-content">
+
+                    <p class="small-title">
+                        RISHIFLIX ORIGINAL
+                    </p>
+
+                    <h1>
+                        Movie Title
+                    </h1>
+
+
+                    <div class="movie-meta">
+
+                        <span class="rating">
+                            ⭐ 8.7
+                        </span>
+
+                        <span>
+                            2026
+                        </span>
+
+                        <span>
+                            2h 14m
+                        </span>
+
+                        <span>
+                            16+
+                        </span>
+
+                    </div>
+
+
+                    <div class="movie-genres">
+
+                        <span>Action</span>
+                        <span>Thriller</span>
+                        <span>Drama</span>
+
+                    </div>
+
+
+                    <p class="movie-description">
+
+                        A gripping cinematic experience filled with
+                        action, mystery and unforgettable moments.
+                        Discover a story where nothing is quite
+                        what it seems.
+
+                    </p>
+
+
+                    <div class="movie-actions">
+
+                        <button
+                            class="watch-movie-btn"
+                            onclick="watchMovie()">
+
+                            ▶ Watch Now
+
+                        </button>
+
+
+                        <button
+                            class="add-list-btn"
+                            onclick="addToList()">
+
+                            ＋ My List
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CAST ================= -->
+
+        <section class="movie-section details-section">
+
+            <div class="section-header">
+
+                <h2>
+                    Cast
+                </h2>
+
+            </div>
+
+
+            <div class="cast-grid">
+
+                <div class="cast-card">
+
+                    <div class="cast-photo">
+                        👤
+                    </div>
+
+                    <h3>
+                        Actor Name
+                    </h3>
+
+                    <p>
+                        Character
+                    </p>
+
+                </div>
+
+
+                <div class="cast-card">
+
+                    <div class="cast-photo">
+                        👤
+                    </div>
+
+                    <h3>
+                        Actor Name
+                    </h3>
+
+                    <p>
+                        Character
+                    </p>
+
+                </div>
+
+
+                <div class="cast-card">
+
+                    <div class="cast-photo">
+                        👤
+                    </div>
+
+                    <h3>
+                        Actor Name
+                    </h3>
+
+                    <p>
+                        Character
+                    </p>
+
+                </div>
+
+
+                <div class="cast-card">
+
+                    <div class="cast-photo">
+                        👤
+                    </div>
+
+                    <h3>
+                        Actor Name
+                    </h3>
+
+                    <p>
+                        Character
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MORE LIKE THIS ================= -->
+
+        <section class="movie-section details-section">
+
+            <div class="section-header">
+
+                <h2>
+                    More Like This
+                </h2>
+
+                <a href="movies.html">
+                    See All →
+                </a>
+
+            </div>
+
+
+            <div class="movie-grid">
+
+                <article class="movie-card">
+
+                    <div class="poster">
+
+                        <div class="poster-placeholder">
+                            MOVIE
+                        </div>
+
+                        <div class="play-overlay">
+                            ▶
+                        </div>
+
+                    </div>
+
+                    <h3>
+                        Movie Title
+                    </h3>
+
+                    <p>
+                        2026 • Action
+                    </p>
+
+                </article>
+
+
+                <article class="movie-card">
+
+                    <div class="poster">
+
+                        <div class="poster-placeholder">
+                            MOVIE
+                        </div>
+
+                        <div class="play-overlay">
+                            ▶
+                        </div>
+
+                    </div>
+
+                    <h3>
+                        Movie Title
+                    </h3>
+
+                    <p>
+                        2025 • Thriller
+                    </p>
+
+                </article>
+
+
+                <article class="movie-card">
+
+                    <div class="poster">
+
+                        <div class="poster-placeholder">
+                            MOVIE
+                        </div>
+
+                        <div class="play-overlay">
+                            ▶
+                        </div>
+
+                    </div>
+
+                    <h3>
+                        Movie Title
+                    </h3>
+
+                    <p>
+                        2025 • Drama
+                    </p>
+
+                </article>
+
+
+                <article class="movie-card">
+
+                    <div class="poster">
+
+                        <div class="poster-placeholder">
+                            MOVIE
+                        </div>
+
+                        <div class="play-overlay">
+                            ▶
+                        </div>
+
+                    </div>
+
+                    <h3>
+                        Movie Title
+                    </h3>
+
+                    <p>
+                        2024 • Sci-Fi
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            RISHIFLIX
+        </div>
+
+        <p>
+            © 2026 Rishiflix. All rights reserved.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="movies.html">
+                Movies
+            </a>
+
+            <a href="genres.html">
+                Genres
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <script src="movies-data.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
