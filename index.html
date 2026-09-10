@@ -1,262 +1,1732 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Rishiflix - Watch Movies Online</title>
+    <title>For Phalguni ❤️</title>
 
-    <link rel="stylesheet" href="style.css">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #08050a;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Main opening screen */
+
+        .hero {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(116, 32, 70, 0.35),
+                    transparent 45%
+                ),
+                linear-gradient(
+                    135deg,
+                    #08050a,
+                    #160914,
+                    #08050a
+                );
+        }
+
+        /* Soft glowing circles */
+
+        .glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(255, 70, 130, 0.08);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .glow.one {
+            top: -100px;
+            left: -100px;
+        }
+
+        .glow.two {
+            bottom: -120px;
+            right: -100px;
+        }
+
+        /* Opening content */
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 30px;
+            max-width: 850px;
+        }
+
+        .small-text {
+            font-size: 13px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 10vw, 110px);
+            font-weight: 600;
+            line-height: 0.95;
+
+            background: linear-gradient(
+                120deg,
+                #ffffff,
+                #ffb4cf,
+                #ffffff
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            margin-bottom: 25px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(20px, 3vw, 30px);
+            font-style: italic;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 45px;
+        }
+
+        /* Enter button */
+
+        .enter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 15px 38px;
+
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 100px;
+
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+
+            color: white;
+            text-decoration: none;
+
+            font-size: 14px;
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            transition: 0.4s ease;
+        }
+
+        .enter-btn:hover {
+            background: rgba(255, 100, 150, 0.15);
+            border-color: rgba(255,150,180,0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(255,50,120,0.15);
+        }
+
+        /* Heart */
+
+        .heart {
+            font-size: 25px;
+            margin-top: 35px;
+            animation: heartbeat 1.8s infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.18);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.12);
+            }
+
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        /* Floating particles */
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+
+            animation: float 7s linear infinite;
+        }
+
+        @keyframes float {
+
+            0% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-20vh);
+                opacity: 0;
+            }
+        }
+
+    </style>
 </head>
+
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
 
-        <div class="logo">
-            RISHI<span>FLIX</span>
+    <!-- ========================= -->
+    <!-- OPENING / HERO SECTION -->
+    <!-- ========================= -->
+
+    <section class="hero">
+
+        <div class="glow one"></div>
+        <div class="glow two"></div>
+
+
+        <!-- Floating particles -->
+
+        <span class="particle" style="left:10%; animation-delay:0s;"></span>
+        <span class="particle" style="left:20%; animation-delay:2s;"></span>
+        <span class="particle" style="left:35%; animation-delay:4s;"></span>
+        <span class="particle" style="left:50%; animation-delay:1s;"></span>
+        <span class="particle" style="left:65%; animation-delay:3s;"></span>
+        <span class="particle" style="left:80%; animation-delay:5s;"></span>
+        <span class="particle" style="left:90%; animation-delay:2s;"></span>
+
+
+        <div class="hero-content">
+
+            <div class="small-text">
+                A little something for
+            </div>
+
+
+            <h1>
+                Phalguni
+            </h1>
+
+
+            <div class="hero-subtitle">
+                "There are some things the heart<br>
+                finds difficult to say..."
+            </div>
+
+
+            <a href="#story" class="enter-btn">
+                READ MY HEART
+            </a>
+
+
+            <div class="heart">
+                ♡
+            </div>
+
         </div>
 
-        <nav>
-    <a href="index.html">Home</a>
-    <a href="movies.html">Movies</a>
-    <a href="series.html">Series</a>
-    <a href="genres.html">Genres</a>
-</nav>
+    </section>
 
-        <div class="nav-right">
 
-            <button class="search-btn">🔍</button>
+      <!-- ========================= -->
+    <!-- STORY / CONFESSION SECTION -->
+    <!-- ========================= -->
 
-            <button class="login-btn">
-                Login
+    <section class="story" id="story">
+
+        <div class="story-container">
+
+            <div class="story-label">
+                SOMETHING I NEVER SAID
+            </div>
+
+            <h2>
+                I don't know<br>
+                when it happened...
+            </h2>
+
+            <div class="story-line"></div>
+
+            <p class="story-text">
+                Shayad kisi ek din nahi hua tha.
+                Shayad dheere-dheere hua...
+            </p>
+
+            <p class="story-text">
+                Teri baaton mein,
+                tere saath bitaye hue chhote-chhote
+                moments mein,
+                aur un lamhon mein jahan mujhe
+                khud bhi pata nahi chala
+                ki tu mere liye itni important
+                kab ban gayi.
+            </p>
+
+            <p class="story-text">
+                Pehle tu bas ek insaan thi
+                jisse baat karna accha lagta tha...
+            </p>
+
+            <p class="story-text highlight">
+                Phir tu woh insaan ban gayi
+                jiske bina din thoda adhura
+                sa lagne laga.
+            </p>
+
+            <div class="pause-heart">
+                ♡
+            </div>
+
+            <p class="story-text">
+                Aur shayad sabse ajeeb baat ye hai...
+                maine kabhi decide nahi kiya
+                tha ki mujhe tujhse pyaar hoga.
+            </p>
+
+            <p class="story-text">
+                Bas ho gaya.
+            </p>
+
+            <p class="story-text big-line">
+                Aur ab main ise
+                jhutla nahi sakta.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- STORY SECTION CSS -->
+    <!-- ========================= -->
+
+    <style>
+
+        .story {
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 120px 25px;
+
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    rgba(150, 40, 85, 0.18),
+                    transparent 45%
+                ),
+                #08050a;
+        }
+
+
+        .story-container {
+            width: 100%;
+            max-width: 750px;
+
+            text-align: center;
+        }
+
+
+        .story-label {
+            font-size: 11px;
+            letter-spacing: 5px;
+            color: rgba(255,255,255,0.4);
+
+            margin-bottom: 35px;
+        }
+
+
+        .story h2 {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                48px,
+                8vw,
+                85px
+            );
+
+            line-height: 0.95;
+            font-weight: 500;
+
+            color: #fff;
+
+            margin-bottom: 35px;
+        }
+
+
+        .story-line {
+            width: 60px;
+            height: 1px;
+
+            background: rgba(255,255,255,0.35);
+
+            margin: 0 auto 55px;
+        }
+
+
+        .story-text {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                21px,
+                3vw,
+                28px
+            );
+
+            line-height: 1.7;
+
+            color: rgba(255,255,255,0.68);
+
+            margin: 0 auto 38px;
+
+            max-width: 650px;
+        }
+
+
+        .story-text.highlight {
+            color: #ffc1d6;
+
+            font-size: clamp(
+                24px,
+                3.5vw,
+                32px
+            );
+        }
+
+
+        .pause-heart {
+            font-size: 30px;
+
+            color: #ff8eb5;
+
+            margin: 60px 0;
+
+            animation: heartbeat 2s infinite;
+        }
+
+
+        .story-text.big-line {
+            font-size: clamp(
+                30px,
+                5vw,
+                50px
+            );
+
+            line-height: 1.2;
+
+            color: #fff;
+
+            margin-top: 65px;
+            margin-bottom: 0;
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .story {
+                padding: 100px 22px;
+            }
+
+            .story-label {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            .story-text {
+                line-height: 1.6;
+            }
+
+        }
+
+    </style>
+       <!-- ========================= -->
+    <!-- THE CONFESSION -->
+    <!-- ========================= -->
+
+    <section class="confession" id="confession">
+
+        <div class="confession-container">
+
+            <div class="confession-label">
+                PHALGUNI, THIS IS FOR YOU
+            </div>
+
+            <h2>
+                Mujhe nahi pata<br>
+                ye kaise kahun...
+            </h2>
+
+            <div class="confession-divider">
+                <span></span>
+                ♡
+                <span></span>
+            </div>
+
+
+            <p class="confession-text">
+                Main bahut baar sochta hoon ki
+                tujhe ye sab kaise bataun.
+            </p>
+
+            <p class="confession-text">
+                Kabhi words milte hi nahi,
+                kabhi himmat nahi hoti...
+                aur kabhi darr lagta hai ki
+                kahin meri feelings
+                hamare beech jo hai
+                use badal na dein.
+            </p>
+
+            <p class="confession-text">
+                Isliye shayad main
+                saamne se kabhi nahi keh paaya.
+            </p>
+
+
+            <div class="quote-box">
+
+                <div class="quote-mark">
+                    “
+                </div>
+
+                <p>
+                    Kuch feelings aisi hoti hain
+                    jo kehne se zyada
+                    mehsoos ki jaati hain.
+                </p>
+
+            </div>
+
+
+            <p class="confession-text">
+                Lekin aaj...
+                main apne dil ki baat
+                aur chhupana nahi chahta.
+            </p>
+
+            <p class="confession-text">
+                Main nahi jaanta ki tu
+                meri feelings ko kaise dekhegi.
+            </p>
+
+            <p class="confession-text">
+                Shayad tu surprised hogi,
+                shayad awkward feel karegi,
+                shayad kuch bhi feel na kare...
+            </p>
+
+            <p class="confession-text soft">
+                Aur honestly,
+                main tujhse kisi jawab ki
+                zabardasti nahi kar raha.
+            </p>
+
+
+            <div class="important-line">
+
+                <span>
+                    I just want you to know...
+                </span>
+
+            </div>
+
+
+            <p class="confession-text">
+                Ki meri feelings fake nahi hain.
+            </p>
+
+            <p class="confession-text">
+                Ye koi momentary attraction nahi hai.
+                Na hi bas ek phase.
+            </p>
+
+            <p class="confession-text">
+                Tu mere liye genuinely
+                bahut special hai.
+            </p>
+
+
+            <div class="reveal-area">
+
+                <div class="reveal-small">
+                    And the one thing
+                    I've been too scared to say...
+                </div>
+
+                <div class="reveal-heart">
+                    ♡
+                </div>
+
+                <div class="reveal-main">
+                    I love you.
+                </div>
+
+                <div class="reveal-name">
+                    Phalguni.
+                </div>
+
+            </div>
+
+
+            <div class="after-love">
+
+                <p>
+                    ❤️
+                </p>
+
+                <p>
+                    Bas itna hi kehna tha.
+                </p>
+
+                <p>
+                    Na koi pressure,
+                    na koi expectation.
+                </p>
+
+                <p>
+                    Bas ek sach tha
+                    jo mere dil mein tha...
+                    aur aaj maine tujhe bata diya.
+                </p>
+
+            </div>
+
+
+            <a href="#ending" class="continue-btn">
+                THERE'S ONE MORE THING
+                <span>↓</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= -->
+    <!-- CONFESSION CSS -->
+    <!-- ========================= -->
+
+    <style>
+
+        .confession {
+            min-height: 100vh;
+
+            padding: 130px 25px 160px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+
+            background:
+                radial-gradient(
+                    circle at 50% 45%,
+                    rgba(170, 45, 90, 0.14),
+                    transparent 48%
+                ),
+                #08050a;
+        }
+
+
+        .confession-container {
+            width: 100%;
+            max-width: 760px;
+
+            text-align: center;
+        }
+
+
+        .confession-label {
+            font-size: 10px;
+
+            letter-spacing: 5px;
+
+            color: rgba(255,255,255,0.38);
+
+            margin-bottom: 35px;
+        }
+
+
+        .confession h2 {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                48px,
+                8vw,
+                82px
+            );
+
+            line-height: 0.98;
+
+            font-weight: 500;
+
+            color: #fff;
+
+            margin-bottom: 45px;
+        }
+
+
+        .confession-divider {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 18px;
+
+            color: #ff9fbd;
+
+            font-size: 20px;
+
+            margin-bottom: 65px;
+        }
+
+
+        .confession-divider span {
+            width: 65px;
+            height: 1px;
+
+            background: rgba(255,255,255,0.2);
+        }
+
+
+        .confession-text {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                21px,
+                3vw,
+                28px
+            );
+
+            line-height: 1.75;
+
+            color: rgba(255,255,255,0.7);
+
+            max-width: 680px;
+
+            margin: 0 auto 42px;
+        }
+
+
+        .confession-text.soft {
+            color: rgba(255,255,255,0.5);
+
+            font-size: clamp(
+                19px,
+                2.7vw,
+                25px
+            );
+        }
+
+
+        /* Quote */
+
+        .quote-box {
+            margin: 75px auto;
+
+            max-width: 600px;
+
+            padding: 45px 35px;
+
+            border-top: 1px solid rgba(255,255,255,0.12);
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+
+            position: relative;
+        }
+
+
+        .quote-mark {
+            font-family: Georgia, serif;
+
+            font-size: 75px;
+
+            line-height: 0.5;
+
+            color: rgba(255,130,170,0.35);
+
+            margin-bottom: 20px;
+        }
+
+
+        .quote-box p {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                25px,
+                4vw,
+                36px
+            );
+
+            line-height: 1.35;
+
+            font-style: italic;
+
+            color: #f5dce5;
+        }
+
+
+        /* Important line */
+
+        .important-line {
+            margin: 90px auto 45px;
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                26px,
+                4vw,
+                38px
+            );
+
+            color: #ffb4cc;
+
+            font-style: italic;
+        }
+
+
+        /* Love reveal */
+
+        .reveal-area {
+            margin-top: 110px;
+
+            padding: 90px 20px;
+
+            border-radius: 30px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255,70,130,0.13),
+                    transparent 65%
+                );
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .reveal-small {
+            font-size: 12px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            color: rgba(255,255,255,0.4);
+
+            margin-bottom: 35px;
+        }
+
+
+        .reveal-heart {
+            font-size: 42px;
+
+            color: #ff86ae;
+
+            margin-bottom: 25px;
+
+            animation: heartbeat 1.8s infinite;
+        }
+
+
+        .reveal-main {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                65px,
+                12vw,
+                125px
+            );
+
+            line-height: 0.9;
+
+            font-weight: 600;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #fff,
+                    #ffabc7,
+                    #fff
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            text-shadow:
+                0 0 50px rgba(255,100,150,0.15);
+        }
+
+
+        .reveal-name {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                28px,
+                5vw,
+                45px
+            );
+
+            font-style: italic;
+
+            color: rgba(255,255,255,0.65);
+
+            margin-top: 25px;
+        }
+
+
+        /* After confession */
+
+        .after-love {
+            margin-top: 90px;
+        }
+
+
+        .after-love p {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(
+                20px,
+                3vw,
+                27px
+            );
+
+            line-height: 1.7;
+
+            color: rgba(255,255,255,0.6);
+
+            margin-bottom: 25px;
+        }
+
+
+        .after-love p:first-child {
+            font-size: 30px;
+
+            color: #ff9fbd;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* Continue button */
+
+        .continue-btn {
+            margin-top: 80px;
+
+            display: inline-flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 10px;
+
+            text-decoration: none;
+
+            color: rgba(255,255,255,0.55);
+
+            font-size: 11px;
+
+            letter-spacing: 3px;
+
+            transition: 0.4s ease;
+        }
+
+
+        .continue-btn span {
+            font-size: 22px;
+
+            color: #ff9fbd;
+
+            animation: arrowMove 1.5s infinite;
+        }
+
+
+        .continue-btn:hover {
+            color: white;
+
+            transform: translateY(5px);
+        }
+
+
+        @keyframes arrowMove {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(8px);
+            }
+
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .confession {
+                padding: 100px 20px 130px;
+            }
+
+            .quote-box {
+                padding: 35px 20px;
+                margin: 60px auto;
+            }
+
+            .reveal-area {
+                padding: 75px 15px;
+                margin-top: 80px;
+            }
+
+            .confession-text {
+                line-height: 1.6;
+            }
+
+        }
+
+    </style>
+    <!-- ========================= -->
+    <!-- FINAL MESSAGE -->
+    <!-- ========================= -->
+
+    <section class="ending" id="ending">
+
+        <div class="ending-container">
+
+            <div class="ending-label">
+                BEFORE YOU GO
+            </div>
+
+
+            <h2>
+                I don't need<br>
+                an answer.
+            </h2>
+
+
+            <div class="ending-divider">
+                <span></span>
+                ♡
+                <span></span>
+            </div>
+
+
+            <p class="ending-text">
+                Main ye sab isliye nahi keh raha
+                kyunki mujhe tujhse kuch chahiye.
+            </p>
+
+
+            <p class="ending-text">
+                Main bas chahta tha ki
+                ek baar tu meri aankhon ke peeche
+                chhupi hui woh baat jaan sake...
+            </p>
+
+
+            <p class="ending-text">
+                Jo main har baar kehna chahta tha,
+                lekin har baar chup reh gaya.
+            </p>
+
+
+            <div class="truth-box">
+
+                <div class="truth-top">
+                    THE TRUTH
+                </div>
+
+                <div class="truth-main">
+                    You became<br>
+                    someone I can't<br>
+                    imagine losing.
+                </div>
+
+                <div class="truth-heart">
+                    ♡
+                </div>
+
+            </div>
+
+
+            <p class="ending-text">
+                Agar tere dil mein mere liye
+                kuch nahi hai,
+                toh bhi it's okay.
+            </p>
+
+
+            <p class="ending-text">
+                Main tere decision ki
+                respect karunga.
+            </p>
+
+
+            <p class="ending-text soft-ending">
+                Kyunki pyaar ka matlab
+                kisi ko paana hi nahi hota...
+            </p>
+
+
+            <p class="ending-text highlight-ending">
+                Kabhi-kabhi pyaar ka matlab
+                bas kisi ko dil se chahna hota hai.
+            </p>
+
+
+            <div class="final-space">
+
+                <div class="final-line">
+                    And I want you to know...
+                </div>
+
+                <div class="final-love">
+                    I LOVE YOU
+                </div>
+
+                <div class="final-name">
+                    Phalguni ❤️
+                </div>
+
+            </div>
+
+
+            <div class="signature">
+
+                <div class="signature-line"></div>
+
+                <p>
+                    — from someone who
+                    finally found the courage
+                    to say it
+                </p>
+
+            </div>
+
+
+            <button class="restart-btn" onclick="goToTop()">
+                READ IT AGAIN
             </button>
 
         </div>
 
-    </header>
-
-
-    <!-- HERO SECTION -->
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <p class="small-title">WELCOME TO RISHIFLIX</p>
-
-            <h1>
-                Unlimited Movies.<br>
-                Endless Stories.
-            </h1>
-
-            <p class="hero-description">
-                Discover movies, explore new worlds and enjoy
-                your favorite stories — all in one place.
-            </p>
-
-            <div class="hero-buttons">
-
-                <button class="watch-btn">
-                    ▶ Watch Now
-                </button>
-
-                <button class="info-btn">
-                    More Info
-                </button>
-
-            </div>
-
-        </div>
-
     </section>
 
 
-    <!-- TRENDING -->
-    <section class="movie-section">
+    <!-- ========================= -->
+    <!-- FINAL JAVASCRIPT -->
+    <!-- ========================= -->
 
-        <div class="section-header">
-            <h2>Trending Now</h2>
-            <a href="#">View All →</a>
-        </div>
+    <script>
 
+        function goToTop() {
 
-        <div class="movie-grid">
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
 
-            <!-- MOVIE 1 -->
-            <div class="movie-card">
-
-                <div class="poster">
-                    <div class="poster-placeholder">
-                        MOVIE
-                    </div>
-
-                    <div class="play-overlay">
-                        ▶
-                    </div>
-                </div>
-
-                <h3>Movie Title</h3>
-                <p>2026 • Action</p>
-
-            </div>
+        }
 
 
-            <!-- MOVIE 2 -->
-            <div class="movie-card">
+        /* Reveal animation when sections enter screen */
 
-                <div class="poster">
-                    <div class="poster-placeholder">
-                        MOVIE
-                    </div>
-
-                    <div class="play-overlay">
-                        ▶
-                    </div>
-                </div>
-
-                <h3>Movie Title</h3>
-                <p>2026 • Adventure</p>
-
-            </div>
+        const revealElements = document.querySelectorAll(
+            '.story-text, .confession-text, .quote-box, .important-line, .reveal-area, .after-love, .ending-text, .truth-box, .final-space, .signature'
+        );
 
 
-            <!-- MOVIE 3 -->
-            <div class="movie-card">
+        const revealObserver = new IntersectionObserver(
 
-                <div class="poster">
-                    <div class="poster-placeholder">
-                        MOVIE
-                    </div>
+            (entries) => {
 
-                    <div class="play-overlay">
-                        ▶
-                    </div>
-                </div>
+                entries.forEach((entry) => {
 
-                <h3>Movie Title</h3>
-                <p>2026 • Thriller</p>
+                    if (entry.isIntersecting) {
 
-            </div>
+                        entry.target.classList.add('visible');
 
+                    }
 
-            <!-- MOVIE 4 -->
-            <div class="movie-card">
+                });
 
-                <div class="poster">
-                    <div class="poster-placeholder">
-                        MOVIE
-                    </div>
+            },
 
-                    <div class="play-overlay">
-                        ▶
-                    </div>
-                </div>
+            {
+                threshold: 0.15
+            }
 
-                <h3>Movie Title</h3>
-                <p>2026 • Sci-Fi</p>
-
-            </div>
+        );
 
 
-            <!-- MOVIE 5 -->
-            <div class="movie-card">
+        revealElements.forEach((element) => {
 
-                <div class="poster">
-                    <div class="poster-placeholder">
-                        MOVIE
-                    </div>
+            element.classList.add('reveal-element');
 
-                    <div class="play-overlay">
-                        ▶
-                    </div>
-                </div>
+            revealObserver.observe(element);
 
-                <h3>Movie Title</h3>
-                <p>2026 • Drama</p>
+        });
 
-            </div>
-
-        </div>
-
-    </section>
+    </script>
 
 
-    <!-- POPULAR -->
-    <section class="movie-section">
+    <!-- ========================= -->
+    <!-- FINAL SECTION CSS -->
+    <!-- ========================= -->
 
-        <div class="section-header">
-            <h2>Popular Movies</h2>
-            <a href="#">View All →</a>
-        </div>
+    <style>
 
-        <div class="movie-grid">
+        .ending {
 
-            <div class="movie-card">
-                <div class="poster">
-                    <div class="poster-placeholder">MOVIE</div>
-                    <div class="play-overlay">▶</div>
-                </div>
-                <h3>Movie Title</h3>
-                <p>2026 • Drama</p>
-            </div>
+            min-height: 100vh;
 
-            <div class="movie-card">
-                <div class="poster">
-                    <div class="poster-placeholder">MOVIE</div>
-                    <div class="play-overlay">▶</div>
-                </div>
-                <h3>Movie Title</h3>
-                <p>2026 • Comedy</p>
-            </div>
+            padding: 140px 25px 120px;
 
-            <div class="movie-card">
-                <div class="poster">
-                    <div class="poster-placeholder">MOVIE</div>
-                    <div class="play-overlay">▶</div>
-                </div>
-                <h3>Movie Title</h3>
-                <p>2026 • Horror</p>
-            </div>
+            display: flex;
 
-            <div class="movie-card">
-                <div class="poster">
-                    <div class="poster-placeholder">MOVIE</div>
-                    <div class="play-overlay">▶</div>
-                </div>
-                <h3>Movie Title</h3>
-                <p>2026 • Fantasy</p>
-            </div>
+            justify-content: center;
 
-        </div>
+            align-items: center;
 
-    </section>
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle at 50% 35%,
+                    rgba(170, 35, 90, 0.18),
+                    transparent 45%
+                ),
+
+                radial-gradient(
+                    circle at 20% 80%,
+                    rgba(120, 30, 80, 0.10),
+                    transparent 35%
+                ),
+
+                #08050a;
+        }
 
 
-    <!-- FOOTER -->
-    <footer>
+        .ending-container {
 
-        <div class="footer-logo">
-            RISHIFLIX
-        </div>
+            width: 100%;
 
-        <p>
-            © 2026 Rishiflix. All rights reserved.
-        </p>
+            max-width: 760px;
 
-        <div class="footer-links">
-            <a href="#">About</a>
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Contact</a>
-        </div>
+            text-align: center;
 
-    </footer>
+            position: relative;
+
+            z-index: 2;
+        }
 
 
-    <script src="movies-data.js"></script>
-    <script src="script.js"></script>
-    <script src="tmdb.js"></script>
+        .ending-label {
+
+            font-size: 10px;
+
+            letter-spacing: 5px;
+
+            color: rgba(255,255,255,0.35);
+
+            margin-bottom: 35px;
+        }
+
+
+        .ending h2 {
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: clamp(
+                55px,
+                9vw,
+                95px
+            );
+
+            line-height: 0.9;
+
+            font-weight: 500;
+
+            color: white;
+
+            margin-bottom: 45px;
+        }
+
+
+        .ending-divider {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 18px;
+
+            color: #ff9fbd;
+
+            margin-bottom: 70px;
+        }
+
+
+        .ending-divider span {
+
+            width: 65px;
+
+            height: 1px;
+
+            background:
+                rgba(255,255,255,0.18);
+        }
+
+
+        .ending-text {
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: clamp(
+                21px,
+                3vw,
+                28px
+            );
+
+            line-height: 1.7;
+
+            color:
+                rgba(255,255,255,0.67);
+
+            max-width: 670px;
+
+            margin:
+                0 auto 42px;
+        }
+
+
+        .ending-text.soft-ending {
+
+            color:
+                rgba(255,255,255,0.48);
+
+            margin-top: 75px;
+        }
+
+
+        .ending-text.highlight-ending {
+
+            font-size:
+                clamp(
+                    25px,
+                    3.8vw,
+                    35px
+                );
+
+            color: #ffc0d4;
+
+            line-height: 1.45;
+        }
+
+
+        /* Truth box */
+
+        .truth-box {
+
+            margin:
+                90px auto 80px;
+
+            padding:
+                65px 30px;
+
+            max-width: 650px;
+
+            border-radius: 25px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.09);
+
+            background:
+                rgba(255,255,255,0.025);
+
+            backdrop-filter:
+                blur(12px);
+
+            box-shadow:
+                0 30px 100px
+                rgba(0,0,0,0.35);
+        }
+
+
+        .truth-top {
+
+            font-size: 9px;
+
+            letter-spacing: 5px;
+
+            color:
+                rgba(255,255,255,0.35);
+
+            margin-bottom: 35px;
+        }
+
+
+        .truth-main {
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(
+                    35px,
+                    6vw,
+                    60px
+                );
+
+            line-height: 1.05;
+
+            color: #fff;
+
+            font-style: italic;
+        }
+
+
+        .truth-heart {
+
+            margin-top: 35px;
+
+            font-size: 32px;
+
+            color: #ff91b3;
+
+            animation:
+                heartbeat 1.8s infinite;
+        }
+
+
+        /* Final love */
+
+        .final-space {
+
+            margin-top: 120px;
+
+            padding:
+                80px 20px 90px;
+
+            position: relative;
+        }
+
+
+        .final-line {
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(
+                    20px,
+                    3vw,
+                    27px
+                );
+
+            font-style: italic;
+
+            color:
+                rgba(255,255,255,0.5);
+
+            margin-bottom: 35px;
+        }
+
+
+        .final-love {
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(
+                    60px,
+                    12vw,
+                    120px
+                );
+
+            font-weight: 600;
+
+            line-height: 0.85;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #ffffff,
+                    #ff9fbd,
+                    #ffffff
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color:
+                transparent;
+
+            filter:
+                drop-shadow(
+                    0 0 35px
+                    rgba(255,90,140,0.12)
+                );
+        }
+
+
+        .final-name {
+
+            margin-top: 30px;
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size:
+                clamp(
+                    30px,
+                    5vw,
+                    45px
+                );
+
+            color:
+                rgba(255,255,255,0.65);
+
+            font-style: italic;
+        }
+
+
+        /* Signature */
+
+        .signature {
+
+            margin-top: 70px;
+
+            color:
+                rgba(255,255,255,0.4);
+        }
+
+
+        .signature-line {
+
+            width: 45px;
+
+            height: 1px;
+
+            background:
+                rgba(255,255,255,0.25);
+
+            margin:
+                0 auto 25px;
+        }
+
+
+        .signature p {
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 18px;
+
+            line-height: 1.6;
+
+            font-style: italic;
+        }
+
+
+        /* Restart */
+
+        .restart-btn {
+
+            margin-top: 75px;
+
+            padding:
+                14px 30px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.18);
+
+            border-radius: 100px;
+
+            background:
+                rgba(255,255,255,0.035);
+
+            color:
+                rgba(255,255,255,0.55);
+
+            font-family:
+                'Poppins',
+                sans-serif;
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+
+            cursor: pointer;
+
+            transition:
+                0.4s ease;
+        }
+
+
+        .restart-btn:hover {
+
+            color: white;
+
+            border-color:
+                rgba(255,150,180,0.5);
+
+            background:
+                rgba(255,100,150,0.08);
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        /* Scroll reveal */
+
+        .reveal-element {
+
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+        }
+
+
+        .reveal-element.visible {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .ending {
+
+                padding:
+                    100px 20px;
+            }
+
+
+            .ending-text {
+
+                line-height: 1.6;
+            }
+
+
+            .truth-box {
+
+                padding:
+                    50px 20px;
+
+                margin:
+                    65px auto;
+            }
+
+
+            .final-space {
+
+                margin-top: 80px;
+
+                padding:
+                    60px 10px 70px;
+            }
+
+        }
+
+    </style>
+
 
 </body>
+
 </html>
